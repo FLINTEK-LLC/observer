@@ -19,6 +19,7 @@ type Config struct {
 	AbuseIPDBAPIKey  string
 	OTXAPIKey        string
 	IPInfoToken      string
+	ProxyCheckAPIKey string
 
 	// Server settings
 	ObserverAPIKey string
@@ -49,6 +50,7 @@ func Load(envFile string) (*Config, error) {
 		AbuseIPDBAPIKey:  os.Getenv("ABUSEIPDB_API_KEY"),
 		OTXAPIKey:        os.Getenv("OTX_API_KEY"),
 		IPInfoToken:      os.Getenv("IPINFO_TOKEN"),
+		ProxyCheckAPIKey: os.Getenv("PROXYCHECK_API_KEY"),
 
 		ObserverAPIKey: os.Getenv("OBSERVER_API_KEY"),
 		Port:           envOr("OBSERVER_PORT", "8080"),
@@ -88,5 +90,6 @@ func (c *Config) ActiveSources() map[string]bool {
 		"otx":        c.OTXAPIKey != "",
 		"ipinfo":     true, // basic works without token
 		"x4bnet":     true, // public list, no key required
+		"proxycheck": true, // basic works keyless (100/day); key raises to 1000/day
 	}
 }

@@ -120,8 +120,8 @@ func typeSupported(supported []detect.ObservableType, t detect.ObservableType) b
 }
 
 func buildEnrichers(cfg *config.Config) []enricher.Enricher {
-	// At most seven sources; pre-allocate to avoid intermediate growth.
-	list := make([]enricher.Enricher, 0, 7)
+	// At most eight sources; pre-allocate to avoid intermediate growth.
+	list := make([]enricher.Enricher, 0, 8)
 
 	if cfg.ShodanAPIKey != "" {
 		list = append(list, enricher.NewShodan(cfg.ShodanAPIKey))
@@ -141,6 +141,10 @@ func buildEnrichers(cfg *config.Config) []enricher.Enricher {
 	list = append(list, enricher.NewIPInfo(cfg.IPInfoToken))
 	// X4BNet VPN list: public, no key needed.
 	list = append(list, enricher.NewX4BNet())
+	// proxycheck.io: VPN/proxy/residential/Tor detection. Works keyless
+	// (100 req/day, shared quota); a free API key raises it to 1,000/day
+	// and attributes usage to this account.
+	list = append(list, enricher.NewProxyCheck(cfg.ProxyCheckAPIKey))
 
 	return list
 }
